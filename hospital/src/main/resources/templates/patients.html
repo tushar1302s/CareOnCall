@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Patients</title>
+</head>
+<body>
+<h2>🧍 Patient List</h2>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Age</th>
+    </tr>
+    <tr th:each="patient : ${patients}">
+        <td th:text="${patient.id}"></td>
+        <td th:text="${patient.name}"></td>
+        <td th:text="${patient.email}"></td>
+        <td th:text="${patient.age}"></td>
+    </tr>
+</table>
+
+<h3>Add New Patient</h3>
+<form action="/add-patient" method="post">
+    Name: <input type="text" name="name" required><br>
+    Email: <input type="email" name="email" required><br>
+    Age: <input type="number" name="age" required><br>
+    <button type="submit">Add</button>
+</form>
+
+<br>
+<a href="/">🏠 Back to Home</a>
+</body>
+</html>
